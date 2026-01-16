@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Timezone Converter - 台灣 ⇄ 全球時區</title>
+    <link rel="stylesheet" href="styles.css" />
+    <!-- Google Fonts for Premium Look -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="bg-image"></div>
+
+    <div class="container">
+        <h1>Timezone Converter (v2.0)</h1>
+
+        <div class="converter-grid">
+
+            <!-- Block A: Global / Target -->
+            <div class="block">
+                <h2>此地 (Local/Target)</h2>
+
+                <div class="form-group">
+                    <label>日期 (Date)</label>
+                    <input id="dateA" type="date" />
+                </div>
+
+                <div class="form-group">
+                    <label>時間 (Time)</label>
+                    <input id="timeA" type="time" />
+                </div>
+
+                <div class="form-group">
+                    <label>時區 (Timezone)</label>
+                    <select id="tzA">
+                        <option value="UTC-08:00">PST (UTC-08:00)</option>
+                        <option value="UTC-06:00">CST US (UTC-06:00)</option>
+                        <option value="UTC-05:00">EST (UTC-05:00)</option>
+                        <option value="UTC+00:00">UTC (UTC+00:00)</option>
+                        <option value="UTC+01:00">CET (UTC+01:00)</option>
+                        <!-- Taiwan option here for flexibility, but default block B is Taiwan -->
+                        <option value="UTC+08:00">Taiwan (UTC+08:00)</option>
+                        <option value="UTC+09:00">JST/KST (UTC+09:00)</option>
+                    </select>
+                </div>
+
+                <button id="btnAToTaiwan">Convert ↓ 轉為台灣時間</button>
+            </div>
+
+            <!-- Arrow Icon or Spacer -->
+            <div class="spacer">⇄</div>
+
+            <!-- Block B: Taiwan Fixed -->
+            <div class="block">
+                <h2>台灣 (Taiwan)</h2>
+
+                <div class="form-group">
+                    <label>日期 (Date)</label>
+                    <input id="dateB" type="date" />
+                </div>
+
+                <div class="form-group">
+                    <label>時間 (Time)</label>
+                    <input id="timeB" type="time" />
+                </div>
+
+                <div class="form-group">
+                    <label>時區 (Fixed)</label>
+                    <select id="tzB" disabled>
+                        <option value="UTC+08:00" selected>Taiwan (UTC+08:00)</option>
+                    </select>
+                </div>
+
+                <button id="btnTaiwanToTarget">Convert ↑ 轉為上方設定時區</button>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
